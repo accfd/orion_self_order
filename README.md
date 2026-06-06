@@ -1,68 +1,105 @@
-# CodeIgniter 4 Application Starter
+# Orion Self Order — Mie Gacoan Replication 🍜🥤
 
-## What is CodeIgniter?
+Sistem replikasi **Orion Self Order** digital milik **Mie Gacoan** yang diakses pelanggan melalui pemindaian QR Code di meja outlet. Aplikasi ini dibangun secara khusus untuk kebutuhan Tugas Besar Pemrograman Basis Data (TB PBD) Semester 4.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+---
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+## 🛠️ Stack Teknologi
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+*   **Backend Framework**: PHP CodeIgniter v4.6.5
+*   **Database**: MySQL
+*   **Frontend**: HTML5, Vanilla CSS, Bootstrap v5.3, Vanilla JavaScript (Mobile-First responsive)
+*   **Session State**: CI4 Session (tamu tanpa login akun, diidentifikasi melalui nomor meja / tipe order)
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+---
 
-## Installation & updates
+## ✨ Fitur Utama
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+1.  **Halaman Landing & Validasi Meja**:
+    *   Pemilihan tipe pesanan (*Dine In* / *Take Away*).
+    *   Validasi nomor meja/pager secara real-time berdasarkan data meja aktif di database outlet terkait.
+2.  **Halaman Menu Dinamis**:
+    *   Navigasi kategori menu menggunakan scroll tab horizontal minimalis.
+    *   Kategori *"Favorit banyak orang!"* diatur dalam scroll horizontal horizontal scrollable cards.
+    *   Kategori normal tersusun rapi dalam format grid 2 kolom.
+    *   Pembaruan status border oranye dan tombol kuantitas `(-) Qty (+)` asinkron jika menu sudah masuk keranjang.
+3.  **Kustomisasi Detail Produk**:
+    *   Pilihan paket pendukung (kategori Mie, Dimsum, Minuman) dan opsi packaging (*PAC MIE GACOAN*).
+    *   Centang indikator hijau jika kustomisasi wajib sudah terpenuhi.
+    *   Input catatan khusus untuk dapur/bar pada masing-masing item.
+4.  **Ulasan Belanja & Perhitungan Pajak**:
+    *   Kalkulasi subtotal secara langsung tanpa reload halaman.
+    *   Penerapan otomatis pajak restoran PB1 (10%).
+    *   Fitur pembulatan otomatis khas kasir Gacoan (pembulatan ke kelipatan Rp100 terdekat).
+    *   Bottom-sheet modal catatan tambahan transaksi global.
+5.  **Penerapan Voucher / Promo**:
+    *   Modal input kode voucher terintegrasi database (Gunakan kode promo: `GACOANHEMAT` untuk potongan harga Rp5.000).
+6.  **Gerbang Pembayaran Ganda**:
+    *   **Pembayaran Online (QRIS)**: Menampilkan QR Code transaksi dinamis, countdown timer aktif 10 menit, dan simulator tombol bayar instan.
+    *   **Bayar di Kasir (Tunai)**: Menghasilkan struk transaksi digital belum terbayar, barcode pesanan, dan kode alfabet unik 8-digit (misal: `CLEFLFHD`) untuk dipindai oleh kasir fisik outlet.
+7.  **Profil Tamu & Riwayat Transaksi**:
+    *   Menu riwayat pemesanan yang melacak histori transaksi berdasarkan nomor WhatsApp pelanggan saat ini.
+    *   Modal pengaturan bahasa (Indonesia 🇮🇩 / English 🇬🇧) berbasis session.
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+---
 
-## Setup
+## ⚙️ Petunjuk Pemasangan Lokal
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+### 1. Kebutuhan Sistem
+*   PHP v8.1 atau lebih tinggi
+*   Composer
+*   MySQL / MariaDB
 
-## Important Change with index.php
+### 2. Kloning & Pemasangan Dependensi
+Masuk ke direktori proyek lokal Anda di terminal:
+```bash
+composer install
+```
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+### 3. Konfigurasi Lingkungan (`.env`)
+Salin file template `env` menjadi `.env` di direktori utama:
+```bash
+cp env .env
+```
+Buka berkas `.env` tersebut dan sesuaikan baris kredensial basis data Anda:
+```env
+database.default.hostname = localhost
+database.default.database = orion_self_order
+database.default.username = root
+database.default.password = 
+database.default.DBDriver = MySQLi
+```
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+### 4. Setup Database
+1. Buat database baru bernama `orion_self_order` pada phpMyAdmin / MySQL Client Anda.
+2. Impor struktur tabel dan relasi dari file SQL bawaan: [orion_self_order.sql](file:///d:/##%20SEMESTER%204/TB%20PBD/orion_self_order/orion_self_order.sql).
+3. Jalankan Database Seeder untuk mengisi data menu, outlet, meja, status, dan voucher:
+```bash
+php spark db:seed MenuSeeder
+```
 
-**Please** read the user guide for a better explanation of how CI4 works!
+### 5. Menjalankan Server Lokal
+Nyalakan local server development:
+```bash
+php spark serve
+```
+Buka tautan berikut pada browser Anda untuk mensimulasikan scan QR meja dari outlet Padang Khatib:
+👉 **[http://localhost:8080/?scrt=1](http://localhost:8080/?scrt=1)**
 
-## Repository Management
+---
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
-
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
-
-## Server Requirements
-
-PHP version 8.1 or higher is required, with the following extensions installed:
-
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
-
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - If you are still using PHP 7.4 or 8.0, you should upgrade immediately.
-> - The end of life date for PHP 8.1 will be December 31, 2025.
-
-Additionally, make sure that the following extensions are enabled in your PHP:
-
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+## 📂 Struktur Folder Utama
+```
+orion_self_order/
+├── app/
+│   ├── Config/          # Konfigurasi Aplikasi & Rute (Routes.php)
+│   ├── Controllers/     # Logika Kontroler Utama (Order.php)
+│   ├── Database/        # Seeders & Migrasi (MenuSeeder.php)
+│   ├── Models/          # Model Relasi Database (TransaksiModel, dll)
+│   └── Views/
+│       └── order/       # Halaman HTML & Logic (landing, menu, detail, cart, payment, qris, summary, profile)
+├── public/
+│   └── assets/          # Aset Gambar, Logo, dan CSS
+├── orion_self_order.sql # Skema Dump Database Fisik
+└── README.md            # Dokumentasi Proyek
+```
